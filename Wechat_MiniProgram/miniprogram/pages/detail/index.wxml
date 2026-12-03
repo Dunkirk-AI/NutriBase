@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="eyebrow">A CLOSER LOOK AT YOUR MEAL</view>
+  <view class="title">这一餐，清楚可见。</view>
+  <view wx:if="report" class="report-meta"><view class="badge">{{report.mealLabel}}</view><text>{{report.dateLabel}}</text><text wx:if="cached">本地缓存</text></view>
+  <view wx:if="error" class="notice">{{error}}<view wx:if="cached">以下为已保存的报告缓存。</view><button class="text-button" bindtap="load">重新加载 ›</button></view>
+  <view wx:if="report">
+    <view class="detail-tabs"><button class="detail-tab {{tab === 'report' ? 'active' : ''}}" data-tab="report" bindtap="selectTab">营养报告</button><button class="detail-tab {{tab === 'source' ? 'active' : ''}}" data-tab="source" bindtap="selectTab">原始内容</button></view>
+    <view wx:if="tab === 'report'">
+      <report-view report="{{report}}" />
+      <view wx:if="report.note" class="card note-card"><view class="label">这一餐的备注</view><view class="note-content">{{report.note}}</view></view>
+      <view class="report-id">记录编号<text selectable>{{report.id}}</text></view>
+    </view>
+    <view wx:else>
+      <view class="card source-card"><view class="source-heading">原始餐食图片<text wx:if="report.image &amp;&amp; !imageError">点击查看大图 ↗</text></view><image wx:if="report.image &amp;&amp; !imageError" class="source-image" src="{{report.image}}" mode="widthFix" bindtap="previewImage" binderror="onImageError" /><view wx:else class="empty"><view class="empty-icon">◎</view><view class="empty-copy">{{imageError ? '原图加载失败，请检查服务连接后重试。' : '这是一份历史报告，创建时尚未保存原始图片。'}}</view><button wx:if="imageError" class="secondary" bindtap="load">重试加载</button></view></view>
+      <view class="card source-data"><view class="source-heading">原始输入</view><view class="source-row"><text>实际总克重</text><view class="weight-number">{{report.source ? report.source.weight_g : report.weight_g}}<text> g</text></view></view><view class="source-row"><text>用餐时段</text><text>{{report.mealLabel}}</text></view><view wx:if="report.source" class="source-row"><text>文件名称</text><text class="filename" selectable>{{report.source.filename}}</text></view><view wx:if="report.source" class="source-row"><text>图片格式</text><text>{{report.source.media_type}}</text></view><view class="source-row"><text>提交时间</text><text>{{report.dateLabel}}</text></view><view wx:if="report.note" class="source-note">{{report.note}}</view></view>
+      <view class="card json-card"><button class="json-heading" bindtap="toggleJson"><text>完整报告数据</text><text>{{jsonOpen ? '收起 −' : '展开 +'}}</text></button><view wx:if="jsonOpen"><text class="json-content" selectable>{{rawReport}}</text><button class="secondary" bindtap="copyJson">复制报告 JSON</button></view></view>
+    </view>
+  </view>
+  <view wx:elif="loading" class="card empty section"><view class="empty-title">正在读取报告…</view></view>
+  <view wx:else class="card empty section"><view class="empty-title">暂时无法打开这份报告</view><view class="empty-copy">检查连接后重新加载。</view><button class="secondary" bindtap="load">重试</button></view>
+</view>

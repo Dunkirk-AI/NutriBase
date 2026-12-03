@@ -1,0 +1,7 @@
+.env
+records.json
+__pycache__/
+*.pyc
+uploads/
+*.json.tmp
+

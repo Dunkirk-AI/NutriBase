@@ -1,0 +1,44 @@
+<view class="page">
+  <view class="brand-row">
+    <view class="brand"><view class="brand-leaf">n·</view><view>NutriBase<view class="brand-small">知食 · 智能营养餐盘</view></view></view>
+    <button class="service {{connected ? 'online' : ''}}" bindtap="goSettings"><view class="status-dot"></view>{{status}} ›</button>
+  </view>
+  <view class="hero">
+    <view class="eyebrow">YOUR DAILY BALANCE</view>
+    <view class="title">每一餐，<text class="green">心中有数。</text></view>
+    <view class="subtitle">拍下食物，记录份量，<view>查看这一餐的营养。</view></view>
+    <view class="hero-decoration"><image class="tray-image" src="/images/tray.jpg" mode="aspectFill" /><text class="tray-label">餐盘概念图</text></view>
+  </view>
+  <view class="today-strip">
+    <view><text class="today-label">今日记录</text><view class="today-value">{{summary.count}}<text> 餐</text></view></view>
+    <view class="today-divider"></view>
+    <view><text class="today-label">已记录热量</text><view class="today-value">{{summary.calories}}<text> kcal</text></view></view>
+    <button class="today-arrow" bindtap="goRecords">↗</button>
+  </view>
+  <view class="card meal-card section">
+    <view class="card-title"><view class="step">01</view><view><view class="section-title">记录这一餐</view><view class="muted">从一张餐食照片开始</view></view><view class="badge">图片 + 克重</view></view>
+    <view class="card-body">
+      <view wx:if="!photo" class="upload-zone">
+        <view class="camera-symbol"><view class="camera-lens"></view></view>
+        <view class="upload-title">把这一餐，装进记录里</view>
+        <view class="upload-copy">尽量拍全餐盘，让食物清晰可见</view>
+        <view class="upload-actions"><button class="secondary" data-source="camera" bindtap="choosePhoto" disabled="{{loading}}">拍一张</button><button class="album-button" data-source="album" bindtap="choosePhoto" disabled="{{loading}}">从相册选择 ↗</button></view>
+        <view class="file-hint">JPG / PNG · 不超过 10 MB</view>
+      </view>
+      <view wx:else class="preview-zone">
+        <image class="meal-preview" src="{{photo}}" mode="aspectFill" bindtap="previewPhoto" />
+        <button class="remove-photo" bindtap="removePhoto" disabled="{{loading}}">×</button>
+        <button class="replace-photo" data-source="album" bindtap="choosePhoto" disabled="{{loading}}">更换照片</button>
+      </view>
+      <view class="field-block"><label class="label" for="weight">餐食总克重 <text class="required">*</text></label><view class="weight-field"><input id="weight" type="digit" value="{{weight}}" placeholder="例如 350" bindinput="onWeight" maxlength="10" disabled="{{loading}}" /><text>克 / g</text></view><view class="field-help">填写称量后的食物净重，不包含餐盘重量</view></view>
+      <view class="field-block"><view class="label">用餐时段</view><view class="meal-types"><button wx:for="{{mealTypes}}" wx:key="value" class="meal-chip {{mealType === item.value ? 'selected' : ''}}" data-value="{{item.value}}" bindtap="selectMeal" disabled="{{loading}}">{{item.label}}</button></view></view>
+      <view class="field-block"><label class="label" for="note">餐食备注 <text class="optional">选填</text></label><input id="note" class="input note-input" placeholder="例如：今天的运动后午餐" value="{{note}}" maxlength="300" bindinput="onNote" disabled="{{loading}}" /></view>
+      <view wx:if="serviceError" class="notice">{{serviceError}}<button class="text-button" bindtap="goSettings">检查服务设置 ›</button></view>
+      <view wx:if="error" class="notice">{{error}}</view>
+      <button class="primary analyze-button" bindtap="submit" disabled="{{loading}}"><view wx:if="loading" class="spinner"></view>{{loading ? '正在识别并计算营养…' : '开始分析这一餐'}}<text wx:if="!loading" class="button-arrow">→</text></button>
+      <view wx:if="loading" class="field-help loading-copy">通常需要 10–60 秒，完成后会自动保存报告和原图</view>
+    </view>
+  </view>
+  <view wx:if="latest" class="section"><view class="section-heading"><view class="section-title">最近的一餐</view><button class="text-button" bindtap="goRecords">全部记录 ›</button></view><view class="card recent-card" bindtap="goLatest"><view class="recent-symbol">{{latest.mealLabel}}</view><view class="recent-content"><view class="recent-title">{{latest.title}}</view><view class="muted">{{latest.dateLabel}} · {{latest.weightLabel}} g</view></view><view class="recent-calories">{{latest.calories}}<view>kcal ›</view></view></view></view>
+  <view class="footnote">认真记录每一餐，也照顾好每一天。<view>营养数据为 AI 估算，实际结果会因食材与烹饪方式不同而变化。</view></view>
+</view>

@@ -1,0 +1,12 @@
+<view wx:if="report" class="report">
+  <view class="energy-card">
+    <view class="energy-top"><text>这一餐的总热量</text><text class="estimated">AI 估算</text></view>
+    <view class="energy-value">{{report.calories}}<text> kcal</text></view>
+    <view class="energy-caption">{{report.weightLabel}} g 餐食 · {{report.foods.length}} 种食物</view>
+    <view class="energy-ring ring-one"></view><view class="energy-ring ring-two"></view>
+  </view>
+  <view class="macro-grid"><view wx:for="{{report.macros}}" wx:key="name" class="macro-tile"><view class="macro-name"><view class="dot" style="background: {{item.color}}"></view>{{item.name}}</view><view class="macro-value">{{item.value}}<text> g</text></view></view></view>
+  <view class="report-section"><view class="heading">营养供能占比<text>按 4 / 4 / 9 kcal/g 计算</text></view><view class="energy-bar"><view wx:for="{{report.macros}}" wx:key="name" style="width: {{item.percent}}%; background: {{item.color}};"></view></view><view class="macro-legend"><text wx:for="{{report.macros}}" wx:key="name">{{item.name}} {{item.percent}}%</text></view></view>
+  <view class="report-section"><view class="heading">餐盘里的食物<text>按重量分配</text></view><view class="food-list"><view wx:for="{{report.foods}}" wx:key="key" class="food"><view class="food-heading"><view class="food-name"><view class="dot" style="background: {{item.color}}"></view>{{item.name}}</view><view class="food-ratio">{{item.percent}}% · {{item.weight_g}} g</view></view><view class="food-track"><view style="width: {{item.percent}}%; background: {{item.color}};"></view></view><view class="food-nutrition"><text class="food-kcal">{{item.calories_kcal}} kcal</text><text>蛋白 {{item.protein_g}} g</text><text>碳水 {{item.carbs_g}} g</text><text>脂肪 {{item.fat_g}} g</text></view></view></view></view>
+  <view class="estimate-note">营养数据为图片与克重推算值。油、酱料及烹饪方式会影响结果，适合用于日常饮食记录。</view>
+</view>
